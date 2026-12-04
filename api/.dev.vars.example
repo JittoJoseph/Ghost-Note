@@ -1,0 +1,4 @@
+JWT_SECRET=change-me
+INTERNAL_SERVICE_SECRET=change-me
+MESSAGE_ENCRYPTION_KEY=change-me-to-a-long-random-string
+FRONTEND_URL=http://localhost:3000
