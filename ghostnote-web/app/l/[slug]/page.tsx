@@ -70,8 +70,19 @@ export default function AnonymousLinkPage({
       <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
         <div className="w-full max-w-[460px]">
           {isValidating ? (
-            <div className="surface sq-xl h-[420px] flex items-center justify-center">
-              <div className="w-8 h-8 border-[3px] border-[var(--color-field)] border-t-[var(--color-primary)] rounded-full animate-spin" />
+            <div className="surface sq-xl p-6 sm:p-8" aria-busy="true" aria-label="Loading">
+              <div className="flex items-center gap-4 mb-7">
+                <div className="w-14 h-14 sq-md bg-[var(--color-field)] animate-pulse" />
+                <div className="flex-1 flex flex-col gap-2.5">
+                  <div className="h-5 w-40 rounded-full bg-[var(--color-field)] animate-pulse" />
+                  <div className="h-3.5 w-48 max-w-full rounded-full bg-[var(--color-field)] animate-pulse" />
+                </div>
+              </div>
+              <div className="h-3.5 w-24 rounded-full bg-[var(--color-field)] animate-pulse mb-2.5" />
+              <div className="h-12 sq-sm bg-[var(--color-field)] animate-pulse mb-5" />
+              <div className="h-3.5 w-28 rounded-full bg-[var(--color-field)] animate-pulse mb-2.5" />
+              <div className="h-[180px] sq-md bg-[var(--color-field)] animate-pulse mb-5" />
+              <div className="h-13 sq-md bg-[var(--color-primary-soft)] animate-pulse" />
             </div>
           ) : !isValid ? (
             <Card className="text-center animate-fade-up">
@@ -95,12 +106,12 @@ export default function AnonymousLinkPage({
             </Card>
           ) : (
             <Card className="animate-fade-up">
-              <div className="flex items-center gap-4 mb-7">
+              <div className="flex items-center gap-3.5 sm:gap-4 mb-7">
                 <IconTile size="lg">
                   <FaGhost />
                 </IconTile>
                 <div>
-                  <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight">Send a message</h1>
+                  <h1 className="text-xl min-[400px]:text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight">Send a message</h1>
                   <p className="text-[15px] text-[var(--color-muted)] font-semibold">Your identity stays anonymous.</p>
                 </div>
               </div>
@@ -110,7 +121,7 @@ export default function AnonymousLinkPage({
                   label="Link password"
                   type="password"
                   autoComplete="off"
-                  placeholder="Enter the password you were given"
+                  placeholder="Enter the password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -125,13 +136,15 @@ export default function AnonymousLinkPage({
                     maxLength={2000}
                     className="min-h-[180px]"
                   />
-                  <div className="flex justify-between items-center mt-2 px-1">
-                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--color-muted)] font-bold">
+                  <div className="flex justify-between items-center gap-3 mt-2 px-1">
+                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--color-muted)] font-bold whitespace-nowrap">
                       <FiLock className="w-3.5 h-3.5" />
-                      Encrypted, one message only
+                      <span>
+                        Encrypted<span className="hidden min-[360px]:inline">, one message only</span>
+                      </span>
                     </span>
                     <span
-                      className={`text-[13px] font-extrabold tabular-nums ${
+                      className={`text-[13px] font-extrabold tabular-nums whitespace-nowrap ${
                         message.length > 1800 ? "text-[var(--color-danger)]" : message.length > 1500 ? "text-[var(--color-primary)]" : "text-stone-400"
                       }`}
                     >

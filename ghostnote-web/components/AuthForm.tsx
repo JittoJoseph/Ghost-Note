@@ -68,7 +68,7 @@ export function AuthForm({ mode }: { mode: "login" | "register" }) {
     }
   };
 
-  if (isAuthLoading || token) return null;
+  if (!isAuthLoading && token) return null;
 
   return (
     <div className="flex-1 flex flex-col min-h-screen">

@@ -100,7 +100,7 @@ export default function LandingPage() {
             <SectionHeading title="How it works" sub="Three steps, one message, no account for the sender." />
             <ol className="grid gap-4 lg:grid-cols-3">
               {steps.map((s, i) => (
-                <li key={s.title} className="surface sq-xl p-6 sm:p-7 flex lg:flex-col gap-5">
+                <li key={s.title} className="surface sq-xl p-6 sm:p-7 flex flex-col min-[400px]:flex-row lg:flex-col gap-4 min-[400px]:gap-5">
                   <span className="shrink-0 inline-flex w-12 h-12 items-center justify-center sq-sm bg-[var(--color-primary-soft)] text-[var(--color-primary)] text-lg font-extrabold">
                     {i + 1}
                   </span>
@@ -121,9 +121,9 @@ export default function LandingPage() {
             <div className="surface sq-2xl p-2 sm:p-3">
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3">
                 {features.map((f) => (
-                  <div key={f.title} className="sq-xl bg-[#FBFAF6] border border-[var(--color-border)]/70 p-5 sm:p-6 flex sm:block gap-4">
+                  <div key={f.title} className="sq-xl bg-[#FBFAF6] border border-[var(--color-border)]/70 p-5 sm:p-6 block min-[400px]:flex sm:block gap-4">
                     <IconTile>{f.icon}</IconTile>
-                    <div className="sm:mt-5">
+                    <div className="mt-4 min-[400px]:mt-0 sm:mt-5">
                       <h3 className="font-extrabold text-[var(--color-foreground)] mb-1">{f.title}</h3>
                       <p className="text-[var(--color-muted)] font-semibold leading-relaxed text-[15px]">{f.body}</p>
                     </div>

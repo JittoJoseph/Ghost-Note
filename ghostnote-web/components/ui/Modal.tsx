@@ -32,7 +32,7 @@ export function Modal({ isOpen, onClose, children, label = "Dialog" }: ModalProp
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center sm:p-6" role="dialog" aria-modal="true" aria-label={label}>
       <div className="absolute inset-0 bg-[#2F2C29]/35 backdrop-blur-[2px]" onClick={onClose} />
       <div
-        className="relative w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto bg-white sq-xl sheet p-6 pt-4 sm:p-8 shadow-[0_24px_80px_-20px_rgba(47,44,41,0.45)] animate-sheet-in"
+        className="relative w-full sm:max-w-2xl max-h-[88vh] overflow-y-auto bg-white sq-xl sheet p-6 pt-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-8 shadow-[0_24px_80px_-20px_rgba(47,44,41,0.45)] animate-sheet-in"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="sm:hidden mx-auto mb-4 h-1.5 w-10 rounded-full bg-stone-200" />
