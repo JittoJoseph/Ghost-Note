@@ -1,9 +1,12 @@
 "use client";
 
 import { useState, useEffect, use } from "react";
+import Link from "next/link";
 import { Input, Textarea } from "@/components/ui/Input";
 import { Button } from "@/components/ui/Button";
-import { FiSend, FiAlertCircle, FiCheckCircle } from "react-icons/fi";
+import { FiSend, FiAlertCircle, FiCheckCircle, FiLock } from "react-icons/fi";
+import { Card, IconTile } from "@/components/ui/Card";
+import { Alert } from "@/components/ui/Alert";
 import { FaGhost } from "react-icons/fa";
 
 export default function AnonymousLinkPage({
@@ -63,98 +66,99 @@ export default function AnonymousLinkPage({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-background)]">
-      <main className="flex-1 flex items-center justify-center px-4 py-10">
-        <div className="w-full max-w-md">
+    <div className="min-h-screen flex flex-col">
+      <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
+        <div className="w-full max-w-[460px]">
           {isValidating ? (
-            <div className="text-center py-20">
-              <div className="w-10 h-10 border-2 border-stone-200 border-t-[var(--color-primary)] rounded-full animate-spin mx-auto" />
+            <div className="surface sq-xl h-[420px] flex items-center justify-center">
+              <div className="w-8 h-8 border-[3px] border-[var(--color-field)] border-t-[var(--color-primary)] rounded-full animate-spin" />
             </div>
           ) : !isValid ? (
-            <div className="text-center py-10">
-              <div className="w-14 h-14 bg-red-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiAlertCircle className="w-7 h-7 text-red-400" />
-              </div>
-              <h1 className="text-xl font-extrabold text-[var(--color-foreground)] mb-2">
-                Link Invalid
-              </h1>
-              <p className="text-sm text-stone-400 font-medium">
-                This link has expired or has already been used.
+            <Card className="text-center animate-fade-up">
+              <IconTile size="lg" tone="danger" className="mb-5">
+                <FiAlertCircle />
+              </IconTile>
+              <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight mb-1.5">This link is closed</h1>
+              <p className="text-[15px] text-[var(--color-muted)] font-semibold">
+                It has already received its message, or it never existed.
               </p>
-            </div>
+            </Card>
           ) : isSuccess ? (
-            <div className="text-center py-10">
-              <div className="w-14 h-14 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                <FiCheckCircle className="w-7 h-7 text-green-500" />
-              </div>
-              <h1 className="text-xl font-extrabold text-[var(--color-foreground)] mb-2">
-                Message Sent
-              </h1>
-              <p className="text-sm text-stone-400 font-medium">
-                Your anonymous message has been delivered.
+            <Card className="text-center animate-fade-up">
+              <IconTile size="lg" tone="success" className="mb-5">
+                <FiCheckCircle />
+              </IconTile>
+              <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight mb-1.5">Message sent</h1>
+              <p className="text-[15px] text-[var(--color-muted)] font-semibold">
+                It was delivered anonymously. This link is now closed.
               </p>
-            </div>
+            </Card>
           ) : (
-            <div>
-              <div className="text-center mb-8">
-                <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] mb-2">
-                  Send a Message
-                </h1>
-                <p className="text-sm text-stone-400 font-medium">
-                  Your identity will remain completely anonymous.
-                </p>
+            <Card className="animate-fade-up">
+              <div className="flex items-center gap-4 mb-7">
+                <IconTile size="lg">
+                  <FaGhost />
+                </IconTile>
+                <div>
+                  <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight">Send a message</h1>
+                  <p className="text-[15px] text-[var(--color-muted)] font-semibold">Your identity stays anonymous.</p>
+                </div>
               </div>
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+                {error && <Alert type="error" message={error} />}
                 <Input
-                  label="Link Password"
+                  label="Link password"
                   type="password"
-                  placeholder="Enter the password..."
+                  autoComplete="off"
+                  placeholder="Enter the password you were given"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
                 <div>
                   <Textarea
-                    label="Your Message"
-                    placeholder="Write your anonymous message..."
+                    label="Your message"
+                    placeholder="Say what you really think..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     required
                     maxLength={2000}
-                    className="min-h-[200px] text-base"
+                    className="min-h-[180px]"
                   />
                   <div className="flex justify-between items-center mt-2 px-1">
-                    <span className="text-xs text-stone-400 font-medium">
-                      No account required
+                    <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--color-muted)] font-bold">
+                      <FiLock className="w-3.5 h-3.5" />
+                      Encrypted, one message only
                     </span>
-                    <span className={`text-xs font-bold ${message.length > 1800 ? "text-red-500" : message.length > 1500 ? "text-orange-500" : "text-stone-500"}`}>
-                      {message.length} <span className="font-medium text-stone-400">/ 2000</span>
+                    <span
+                      className={`text-[13px] font-extrabold tabular-nums ${
+                        message.length > 1800 ? "text-[var(--color-danger)]" : message.length > 1500 ? "text-[var(--color-primary)]" : "text-stone-400"
+                      }`}
+                    >
+                      {message.length} / 2000
                     </span>
                   </div>
                 </div>
-                {error && (
-                  <p className="text-sm text-red-500 font-medium">{error}</p>
-                )}
-                <Button
-                  type="submit"
-                  isLoading={isSubmitting}
-                  className="w-full py-3 text-base"
-                >
-                  <FiSend className="w-4 h-4 mr-2" />
-                  Submit Message
+                <Button type="submit" size="lg" isLoading={isSubmitting} className="w-full mt-1">
+                  {!isSubmitting && <FiSend className="w-[18px] h-[18px]" />}
+                  Send anonymously
                 </Button>
               </form>
-            </div>
+            </Card>
           )}
         </div>
       </main>
 
-      {/* Subtle branding footer */}
-      <footer className="py-6 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs text-stone-300 font-bold">
-          <FaGhost className="w-3 h-3" />
-          <span>GhostNote</span>
-        </div>
+      <footer className="pb-8 flex justify-center">
+        <Link
+          href="/"
+          className="inline-flex items-center gap-2 h-9 pl-1.5 pr-3.5 sq-xs bg-white border border-[var(--color-border)] text-[13px] font-bold text-stone-500 hover:text-[var(--color-foreground)] transition-colors"
+        >
+          <span className="w-6 h-6 sq-xs bg-[var(--color-primary)] text-white inline-flex items-center justify-center">
+            <FaGhost className="w-3 h-3" />
+          </span>
+          Get your own GhostNote link
+        </Link>
       </footer>
     </div>
   );

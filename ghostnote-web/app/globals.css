@@ -2,12 +2,19 @@
 
 @theme {
   --color-background: #FDFCF8; /* Warm cream */
-  --color-foreground: #4A4641; /* Soft warm taupe instead of pure black */
-  --color-primary: #E07A5F; /* Cute soft terracotta / coral for CTA */
+  --color-foreground: #4A4641; /* Soft warm taupe */
+  --color-primary: #E07A5F; /* Terracotta */
   --color-primary-hover: #D16B50;
   --color-primary-soft: #FBEDE8;
-  --color-border: #F1EFE9; /* Very soft warm border */
+  --color-border: #EEEAE2;
   --color-card: #FFFFFF;
+  --color-field: #F5F2EC; /* Filled input background */
+  --color-muted: #8A847C;
+  --color-ink: #2F2C29; /* Dark surface */
+  --color-success: #3F8F6B;
+  --color-success-soft: #E7F3EC;
+  --color-danger: #C8553D;
+  --color-danger-soft: #FBEAE6;
 }
 
 @layer base {
@@ -18,12 +25,80 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
+
+  ::selection {
+    background: var(--color-primary-soft);
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Squircles.
+ * Browsers with `corner-shape` get true superellipse corners. A squircle at the
+ * same radius reads tighter than a circular arc, so the radius grows a bit to
+ * keep the same visual softness. Everyone else gets a plain border-radius.
+ */
+@layer utilities {
+  .sq-xs { border-radius: 10px; }
+  .sq-sm { border-radius: 14px; }
+  .sq-md { border-radius: 18px; }
+  .sq-lg { border-radius: 24px; }
+  .sq-xl { border-radius: 32px; }
+  .sq-2xl { border-radius: 40px; }
+
+  @supports (corner-shape: squircle) {
+    .sq-xs, .sq-sm, .sq-md, .sq-lg, .sq-xl, .sq-2xl { corner-shape: squircle; }
+    .sq-xs { border-radius: 14px; }
+    .sq-sm { border-radius: 20px; }
+    .sq-md { border-radius: 26px; }
+    .sq-lg { border-radius: 34px; }
+    .sq-xl { border-radius: 46px; }
+    .sq-2xl { border-radius: 58px; }
+  }
+
+  @media (max-width: 639px) {
+    .sheet { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+  }
+
+  /* Soft surface used for cards and floating bars */
+  .surface {
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 2px rgba(74, 70, 65, 0.04), 0 8px 24px -12px rgba(74, 70, 65, 0.12);
+  }
 }
 
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
   to {
     opacity: 1;
@@ -33,17 +108,26 @@
 
 .animate-fade-up {
   opacity: 0;
-  animation: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-delay-100 {
-  animation-delay: 100ms;
+.animate-toast-in {
+  animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-delay-200 {
-  animation-delay: 200ms;
+.animate-sheet-in {
+  animation: sheet-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-delay-300 {
-  animation-delay: 300ms;
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-toast-in,
+  .animate-sheet-in {
+    animation: none;
+    opacity: 1;
+  }
 }
