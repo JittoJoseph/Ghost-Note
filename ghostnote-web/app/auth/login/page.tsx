@@ -64,7 +64,7 @@ export default function LoginPage() {
         <div className="w-full max-w-[420px] animate-fade-up">
           <Card className="w-full flex flex-col">
             <div className="flex flex-col items-center text-center mb-6">
-              <div className="w-12 h-12 bg-indigo-50 text-[var(--color-primary)] rounded-full flex items-center justify-center mb-4 shadow-inner">
+              <div className="w-12 h-12 bg-[var(--color-primary-soft)] text-[var(--color-primary)] rounded-full flex items-center justify-center mb-4 shadow-inner">
                 <FaGhost className="w-6 h-6" />
               </div>
               <h1 className="text-2xl font-extrabold text-[var(--color-foreground)] tracking-tight">Welcome back</h1>

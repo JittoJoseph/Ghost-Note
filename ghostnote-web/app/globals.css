@@ -4,7 +4,8 @@
   --color-background: #FDFCF8; /* Warm cream */
   --color-foreground: #4A4641; /* Soft warm taupe instead of pure black */
   --color-primary: #E07A5F; /* Cute soft terracotta / coral for CTA */
-  --color-primary-hover: #D16B50; 
+  --color-primary-hover: #D16B50;
+  --color-primary-soft: #FBEDE8;
   --color-border: #F1EFE9; /* Very soft warm border */
   --color-card: #FFFFFF;
 }
