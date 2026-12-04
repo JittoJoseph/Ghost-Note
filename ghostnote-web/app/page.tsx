@@ -72,7 +72,7 @@ export default function LandingPage() {
               className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-white px-4 py-1.5 text-sm font-semibold text-stone-600 hover:border-stone-300 hover:text-[var(--color-foreground)] transition-colors"
             >
               <FaGithub className="w-4 h-4" />
-              Open source<span className="hidden sm:inline">, built on Cloudflare Workers</span>
+              <span>Open source<span className="hidden sm:inline">, built on Cloudflare Workers</span></span>
               <FiArrowRight className="w-3.5 h-3.5" />
             </a>
 
@@ -145,7 +145,7 @@ export default function LandingPage() {
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--color-foreground)] mb-10 sm:mb-12 text-center">
               How it works
             </h2>
-            <ol className="grid gap-5 md:grid-cols-3">
+            <ol className="grid gap-5 lg:grid-cols-3">
               {steps.map((s, i) => (
                 <li key={s.title} className="rounded-3xl bg-white border border-[var(--color-border)] p-6 sm:p-7">
                   <span className="inline-flex w-9 h-9 items-center justify-center rounded-full bg-[var(--color-primary-soft)] text-[var(--color-primary)] font-extrabold mb-4">
